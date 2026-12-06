@@ -10,6 +10,8 @@ Each week lives on its own branch, named `m<month>-w<week>`. `main` holds only w
 |---|---|
 | `m3-w1` | Networking for Cloud Engineers |
 | `m3-w2` | Networking Deep Dive |
+| `m3-w3` | Advanced Linux & Troubleshooting |
+| `m3-w4` | Infrastructure Design Patterns |
 
 Inside a week branch:
 
