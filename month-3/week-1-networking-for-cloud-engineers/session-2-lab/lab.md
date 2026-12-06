@@ -4,11 +4,15 @@
 **You need:** your own AWS account, set up using `00-aws-account-setup.md` (MFA, admin user, budget alert), and a browser.
 **Estimated cost:** a few cents: a t3.micro and its public IPv4 address are both billed by the hour (if your account has free-tier credits, they cover it). Finish the cleanup section so nothing keeps running.
 
-## What you will do
+## How this lab works
 
-- **Part 1 (guided):** use the Linux network toolkit on an EC2 instance, then find and fix three planted network faults.
-- **Part 2 (on your own):** plan and build a VPC with public and private subnets across two Availability Zones.
-- **Debrief and cleanup.**
+Your instructor runs through this whole lab live in the session while you watch and join in through the chat. Afterwards, repeat it in your own AWS account using this guide, then send in the take-home at the end.
+
+- **Part 1:** use the Linux network toolkit on an EC2 instance, then find and fix three planted network faults.
+- **Part 2:** plan and build a VPC with public and private subnets across two Availability Zones.
+- **Cleanup and take-home.**
+
+Tip: keep notes during the live session. The commands and the reasoning behind each fix are what you'll need when you do it yourself.
 
 ---
 
@@ -85,7 +89,7 @@ In tab 2, run `dig openai.com`. Watch the query and the answer appear in tab 1, 
 
 ### 1.5 Break-and-fix challenge
 
-Your instructor will share `break-network.sh`. Get it onto your instance (your instructor will tell you how), then run it:
+`break-network.sh` is in this week's `files/` folder in the course repo. In the session you saw the faults diagnosed live; now find them yourself, and try not to read the script first. To get it onto your instance, run `cat > break-network.sh`, paste the script, press `Ctrl+D`, then run it:
 
 ```bash
 sudo bash break-network.sh
@@ -116,7 +120,7 @@ Fill in this table before you open the console.
 | private-a | us-east-1a | | private |
 | private-b | us-east-1b | | private |
 
-VPC range: `10.<your student number>.0.0/16`. Every subnet must hold at least 200 hosts.
+VPC range: `10.<your student number>.0.0/16`, using the number your instructor gave you (1 to 250). Every subnet must hold at least 200 hosts. In the session you saw one plan worked out; yours uses your own range.
 
 ### 2.2 Build it in the console
 
@@ -143,9 +147,11 @@ VPC range: `10.<your student number>.0.0/16`. Every subnet must hold at least 20
 2. Delete `lab-vpc` (this also deletes its subnets, route tables and the attached internet gateway once the instances are gone).
 3. Delete the `net-lab-sg` security group from the default VPC.
 
-## Submission
+## Take-home submission
 
-Send your instructor:
+When you have finished and cleaned up, send your instructor:
 - Answers to the four questions in 1.3.
 - Your break-and-fix log for the three faults.
-- Your completed subnet plan and a screenshot of the VPC resource map (**VPC → Your VPCs → lab-vpc → Resource map**).
+- Your completed subnet plan and a screenshot of the VPC resource map (**VPC → Your VPCs → lab-vpc → Resource map**), taken before cleanup.
+- Your explanation of why Instance Connect fails for the private instance.
+- A screenshot of **EC2 → Instances** showing all three instances terminated.
