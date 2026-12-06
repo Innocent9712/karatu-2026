@@ -1,0 +1,12 @@
+# Instructor-only material: kept locally, never pushed
+instructor/
+**/facilitator-guide.md
+**/runbook.md
+
+# Lab solutions: shared after each session (git add -f to release)
+**/solution/
+
+# OS and editor clutter
+.DS_Store
+.vscode/
+*.swp
