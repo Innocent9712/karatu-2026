@@ -9,6 +9,7 @@ Each week lives on its own branch, named `m<month>-w<week>`. `main` holds only w
 | Branch | Week |
 |---|---|
 | `m3-w1` | Networking for Cloud Engineers |
+| `m3-w2` | Networking Deep Dive |
 
 Inside a week branch:
 
@@ -22,6 +23,8 @@ month-3/week-1-networking-for-cloud-engineers/
     lab.md                   step-by-step lab guide
     files/                   scripts and cheat sheets the lab uses
 ```
+
+Some weeks run as one continuous build over both sessions. Those have no session folders: `notes.md`, `activity-and-quiz.md`, `lab.md`, `slides/` and `files/` sit directly in the week folder.
 
 ## Before your first lab
 
