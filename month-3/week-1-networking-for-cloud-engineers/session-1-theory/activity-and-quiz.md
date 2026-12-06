@@ -1,10 +1,8 @@
 # Week 1 Activity: The CIDR Subnetting Game
 
-**Teams:** 3–4 students
-
 ## How it works
 
-Each team gets one brief card. Using only pen and paper (no calculators or online tools), plan the subnets and draw the network. The first team to present a correct, complete plan wins the round. Run 2 or 3 rounds.
+Your instructor puts one brief on screen at a time. Work it out on your own with pen and paper (no calculators or online tools), post your answer in the chat if you like, then follow along as the instructor works through it.
 
 ### Brief A: Startup web app
 VPC range `10.20.0.0/16`, region us-east-1 with 2 Availability Zones. You need a public subnet and a private subnet in each AZ, and each subnet must hold at least 200 instances.
@@ -13,9 +11,9 @@ VPC range `10.20.0.0/16`, region us-east-1 with 2 Availability Zones. You need a
 VPC range `172.16.0.0/20`, 2 AZs, three tiers (web, app, database), so 6 subnets of equal size.
 
 ### Brief C: Peering trap
-Team 1 has a dev VPC on `10.0.0.0/16`. Team 2 is asked to create a staging VPC that will later be peered with dev, and proposes `10.0.128.0/17`.
+A dev VPC uses `10.0.0.0/16`. You're asked to review a plan for a staging VPC that will later be peered with dev. The plan proposes `10.0.128.0/17`. Will peering work?
 
-### Bonus round
+### Bonus question
 How many usable addresses does an AWS subnet of `10.0.5.0/28` have?
 
 ---
