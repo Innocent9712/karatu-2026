@@ -4,15 +4,14 @@
 |---|---|---|
 | What are my IP addresses? | `ip addr show` (or `ip -br a`) | 3 |
 | Where does my traffic go? | `ip route` | 3 |
-| Which route is used for one destination? | `ip route get 1.1.1.1` | 3 |
 | Can I reach this host? | `ping -c 4 <host>` (ICMP may be blocked) | 3 |
 | What path do packets take? | `traceroute -n <host>` | 3 |
 | What is listening on this machine? | `sudo ss -tulpn` | 4 |
 | Is a remote port open? | `nc -zv <host> <port>` | 4 |
 | What does DNS say? | `dig <name>`, `dig +short <name>`, `dig +trace <name>` | 7 |
-| What will my apps resolve? | `getent hosts <name>` (includes `/etc/hosts`) | 7 |
+| What will my apps resolve? | `getent ahosts <name>` (includes `/etc/hosts`) | 7 |
 | Which DNS server am I using? | `resolvectl status` | 7 |
-| Does the web app answer? | `curl -v http://<host>` / `curl -I https://<host>` | 7 |
+| Does the web app answer? | `curl -v http://<host>` / `curl -I https://<host>` (`-v` shows which address curl tried and why it failed) | 7 |
 | What is on the wire? | `sudo tcpdump -n -i any port 53` | all |
 
 ## Reading the result
@@ -20,8 +19,8 @@
 | You see | It usually means |
 |---|---|
 | Timeout, nothing happens | A firewall, security group or NACL drops the packets, or a route is missing |
-| Connection refused | The packet arrived but no process is listening on that port |
-| `Could not resolve host` | DNS failure: check `resolvectl status` and `getent hosts` |
+| Connection refused (curl: "Could not connect to server"; browser: "refused to connect") | The packet arrived but no process is listening on that port |
+| `Could not resolve host` | DNS failure: check `resolvectl status` and `getent ahosts <name>` |
 | `No route to host` | Routing problem or an explicit reject |
 | HTTP 5xx | The network is fine; the application or its backend failed |
 

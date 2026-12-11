@@ -8,7 +8,7 @@
 
 Your instructor runs through this whole lab live in the session while you watch and join in through the chat. Afterwards, repeat it in your own AWS account using this guide, then send in the take-home at the end.
 
-- **Part 1:** use the Linux network toolkit on an EC2 instance, then find and fix three planted network faults.
+- **Part 1:** use the Linux network toolkit on an EC2 instance, then find and fix two planted network faults.
 - **Part 2:** plan and build a VPC with public and private subnets across two Availability Zones.
 - **Cleanup and take-home.**
 
@@ -74,7 +74,7 @@ curl -v https://example.com -o /dev/null
 **Questions to answer in your lab notes:**
 1. What is your instance's private IP, and which subnet range is it in?
 2. What is the IP of your default gateway? (Hint: it is the subnet's network address + 1.)
-3. Which DNS server answers your queries, and what is its address? (Hint: the VPC base address + 2, exposed to the instance via the stub resolver.)
+3. Which DNS server answers your queries, and what is its address? (Hint: the VPC base address + 2.)
 4. What HTTP status code does example.com return?
 
 ### 1.4 Watch packets
@@ -95,15 +95,17 @@ In tab 2, run `dig openai.com`. Watch the query and the answer appear in tab 1, 
 sudo bash break-network.sh
 ```
 
-It plants three faults. For each one, write down the symptom, the command that revealed it, the root cause and your fix.
+It plants two faults. For each one, write down the symptom, the command that revealed it, the root cause and your fix.
 
 | # | Symptom to start from |
 |---|---|
-| 1 | `curl http://example.com` returns something odd or fails |
-| 2 | `curl https://1.1.1.1` hangs |
-| 3 | The website on this instance cannot be reached at `http://<public-ip>` from your browser |
+| 1 | `curl http://example.com` fails, even though `dig example.com` still works |
+| 2 | The website on this instance cannot be reached at `http://<public-ip>` from your browser |
 
-Work from the bottom of the stack upwards. The tools you need are all in sections 1.2 to 1.4.
+Tips:
+- Read the exact error. Add `-v` to `curl` to see which address it tried and why it failed; the one-line error hides the detail.
+- "Refused" and "timed out" mean different things. Look them up in `files/net-tools-cheatsheet.md`.
+- The tools you need are all in sections 1.2 to 1.4.
 
 ---
 
@@ -151,7 +153,7 @@ VPC range: `10.<your student number>.0.0/16`, using the number your instructor g
 
 When you have finished and cleaned up, send your instructor:
 - Answers to the four questions in 1.3.
-- Your break-and-fix log for the three faults.
+- Your break-and-fix log for the two faults.
 - Your completed subnet plan and a screenshot of the VPC resource map (**VPC → Your VPCs → lab-vpc → Resource map**), taken before cleanup.
 - Your explanation of why Instance Connect fails for the private instance.
 - A screenshot of **EC2 → Instances** showing all three instances terminated.
